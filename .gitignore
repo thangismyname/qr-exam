@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+.venv/
+__pycache__/
+.next/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+qr-exam-pro/apps/web/src/generated/
+qr-exam-pro/apps/web/.claude/
+qr-exam-pro/apps/web/skills-lock.json
+qr-exam-basic/data/exam.db
+qr-exam-basic/data/images/*
+results/*/*
+!**/.gitkeep

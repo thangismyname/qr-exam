@@ -1,0 +1,465 @@
+{
+  "exam_name": "Kiểm tra cuối học kỳ I (dữ liệu giả)",
+  "subject": "Toán",
+  "grade": 7,
+  "duration_minutes": 90,
+  "date": "2026-12-20",
+  "structure": {
+    "multiple_choice": {
+      "count": 12,
+      "total": 3.0
+    },
+    "essay": {
+      "count": 4,
+      "total": 7.0
+    }
+  },
+  "versions": [
+    {
+      "code": "101",
+      "multiple_choice": [
+        {
+          "no": 1,
+          "content": "Số nào sau đây là số hữu tỉ âm?",
+          "options": {
+            "A": "-3/5",
+            "B": "0",
+            "C": "3/5",
+            "D": "1"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 2,
+          "content": "Kết quả của phép tính (-2/3) + 1/3 là:",
+          "options": {
+            "A": "-1/3",
+            "B": "1/3",
+            "C": "-1",
+            "D": "1"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 3,
+          "content": "Giá trị của (1/2)³ là:",
+          "options": {
+            "A": "1/6",
+            "B": "1/8",
+            "C": "3/2",
+            "D": "1/9"
+          },
+          "answer": "B",
+          "score": 0.25
+        },
+        {
+          "no": 4,
+          "content": "|-2,5| bằng:",
+          "options": {
+            "A": "-2,5",
+            "B": "2,5",
+            "C": "0",
+            "D": "5"
+          },
+          "answer": "B",
+          "score": 0.25
+        },
+        {
+          "no": 5,
+          "content": "√49 bằng:",
+          "options": {
+            "A": "7",
+            "B": "-7",
+            "C": "24,5",
+            "D": "49"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 6,
+          "content": "Số nào sau đây là số vô tỉ?",
+          "options": {
+            "A": "0,5",
+            "B": "√4",
+            "C": "√2",
+            "D": "-3"
+          },
+          "answer": "C",
+          "score": 0.25
+        },
+        {
+          "no": 7,
+          "content": "Làm tròn số 3,1416 đến hàng phần trăm được:",
+          "options": {
+            "A": "3,14",
+            "B": "3,15",
+            "C": "3,1",
+            "D": "3,142"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 8,
+          "content": "Hai góc đối đỉnh thì:",
+          "options": {
+            "A": "bù nhau",
+            "B": "bằng nhau",
+            "C": "phụ nhau",
+            "D": "kề nhau"
+          },
+          "answer": "B",
+          "score": 0.25
+        },
+        {
+          "no": 9,
+          "content": "Tổng ba góc trong một tam giác bằng:",
+          "options": {
+            "A": "90°",
+            "B": "180°",
+            "C": "270°",
+            "D": "360°"
+          },
+          "answer": "B",
+          "score": 0.25
+        },
+        {
+          "no": 10,
+          "content": "Tam giác ABC có ∠A = 50°, ∠B = 60°. Số đo ∠C là:",
+          "options": {
+            "A": "70°",
+            "B": "80°",
+            "C": "60°",
+            "D": "90°"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 11,
+          "content": "Nếu a ⊥ c và b ⊥ c thì:",
+          "options": {
+            "A": "a ⊥ b",
+            "B": "a // b",
+            "C": "a trùng c",
+            "D": "b // c"
+          },
+          "answer": "B",
+          "score": 0.25
+        },
+        {
+          "no": 12,
+          "content": "Biết x : 4 = 3 : 2. Giá trị của x là:",
+          "options": {
+            "A": "6",
+            "B": "1,5",
+            "C": "8/3",
+            "D": "24"
+          },
+          "answer": "A",
+          "score": 0.25
+        }
+      ],
+      "essay": [
+        {
+          "no": 1,
+          "max_score": 2.0,
+          "content": "Tính: a) 3/4 - 1/2 · (-1/3)    b) (-0,5)² + √16",
+          "rubric": [
+            {
+              "label": "a) 3/4 + 1/6 = 11/12",
+              "score": 1.0
+            },
+            {
+              "label": "b) 0,25 + 4 = 4,25",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "max_score": 2.0,
+          "content": "Tìm x, biết: a) x + 2/3 = 5/6    b) |x - 1| = 3",
+          "rubric": [
+            {
+              "label": "a) x = 1/6",
+              "score": 1.0
+            },
+            {
+              "label": "b) x - 1 = 3 ⇒ x = 4",
+              "score": 0.5
+            },
+            {
+              "label": "b) x - 1 = -3 ⇒ x = -2",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "max_score": 2.0,
+          "content": "Cho tam giác ABC có AB = AC, M là trung điểm của BC. a) Chứng minh ΔABM = ΔACM. b) Chứng minh AM ⊥ BC.",
+          "rubric": [
+            {
+              "label": "Vẽ hình, ghi giả thiết – kết luận",
+              "score": 0.25
+            },
+            {
+              "label": "a) Chỉ ra AB = AC, MB = MC, AM chung ⇒ ΔABM = ΔACM (c.c.c)",
+              "score": 0.75
+            },
+            {
+              "label": "b) ∠AMB = ∠AMC và ∠AMB + ∠AMC = 180°",
+              "score": 0.5
+            },
+            {
+              "label": "b) ⇒ ∠AMB = 90° ⇒ AM ⊥ BC",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "max_score": 1.0,
+          "content": "Ba tổ của lớp 7A trồng được tất cả 48 cây. Số cây của ba tổ tỉ lệ với 3; 4; 5. Tính số cây mỗi tổ trồng được.",
+          "rubric": [
+            {
+              "label": "Gọi ẩn, lập dãy tỉ số bằng nhau x/3 = y/4 = z/5 = 48/12 = 4",
+              "score": 0.5
+            },
+            {
+              "label": "Kết luận: 12; 16; 20 cây",
+              "score": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "102",
+      "multiple_choice": [
+        {
+          "no": 1,
+          "content": "Tổng ba góc trong một tam giác bằng:",
+          "options": {
+            "A": "90°",
+            "B": "270°",
+            "C": "180°",
+            "D": "360°"
+          },
+          "answer": "C",
+          "score": 0.25
+        },
+        {
+          "no": 2,
+          "content": "|-2,5| bằng:",
+          "options": {
+            "A": "0",
+            "B": "-2,5",
+            "C": "5",
+            "D": "2,5"
+          },
+          "answer": "D",
+          "score": 0.25
+        },
+        {
+          "no": 3,
+          "content": "Tam giác ABC có ∠A = 50°, ∠B = 60°. Số đo ∠C là:",
+          "options": {
+            "A": "80°",
+            "B": "60°",
+            "C": "90°",
+            "D": "70°"
+          },
+          "answer": "D",
+          "score": 0.25
+        },
+        {
+          "no": 4,
+          "content": "Nếu a ⊥ c và b ⊥ c thì:",
+          "options": {
+            "A": "a trùng c",
+            "B": "a ⊥ b",
+            "C": "b // c",
+            "D": "a // b"
+          },
+          "answer": "D",
+          "score": 0.25
+        },
+        {
+          "no": 5,
+          "content": "Hai góc đối đỉnh thì:",
+          "options": {
+            "A": "bằng nhau",
+            "B": "phụ nhau",
+            "C": "bù nhau",
+            "D": "kề nhau"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 6,
+          "content": "Giá trị của (1/2)³ là:",
+          "options": {
+            "A": "1/8",
+            "B": "1/9",
+            "C": "1/6",
+            "D": "3/2"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 7,
+          "content": "Làm tròn số 3,1416 đến hàng phần trăm được:",
+          "options": {
+            "A": "3,142",
+            "B": "3,1",
+            "C": "3,14",
+            "D": "3,15"
+          },
+          "answer": "C",
+          "score": 0.25
+        },
+        {
+          "no": 8,
+          "content": "Kết quả của phép tính (-2/3) + 1/3 là:",
+          "options": {
+            "A": "1/3",
+            "B": "-1",
+            "C": "1",
+            "D": "-1/3"
+          },
+          "answer": "D",
+          "score": 0.25
+        },
+        {
+          "no": 9,
+          "content": "Biết x : 4 = 3 : 2. Giá trị của x là:",
+          "options": {
+            "A": "1,5",
+            "B": "8/3",
+            "C": "6",
+            "D": "24"
+          },
+          "answer": "C",
+          "score": 0.25
+        },
+        {
+          "no": 10,
+          "content": "Số nào sau đây là số hữu tỉ âm?",
+          "options": {
+            "A": "1",
+            "B": "3/5",
+            "C": "-3/5",
+            "D": "0"
+          },
+          "answer": "C",
+          "score": 0.25
+        },
+        {
+          "no": 11,
+          "content": "√49 bằng:",
+          "options": {
+            "A": "7",
+            "B": "24,5",
+            "C": "-7",
+            "D": "49"
+          },
+          "answer": "A",
+          "score": 0.25
+        },
+        {
+          "no": 12,
+          "content": "Số nào sau đây là số vô tỉ?",
+          "options": {
+            "A": "√4",
+            "B": "0,5",
+            "C": "√2",
+            "D": "-3"
+          },
+          "answer": "C",
+          "score": 0.25
+        }
+      ],
+      "essay": [
+        {
+          "no": 1,
+          "max_score": 2.0,
+          "content": "Tính: a) 3/4 - 1/2 · (-1/3)    b) (-0,5)² + √16",
+          "rubric": [
+            {
+              "label": "a) 3/4 + 1/6 = 11/12",
+              "score": 1.0
+            },
+            {
+              "label": "b) 0,25 + 4 = 4,25",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "max_score": 2.0,
+          "content": "Tìm x, biết: a) x + 2/3 = 5/6    b) |x - 1| = 3",
+          "rubric": [
+            {
+              "label": "a) x = 1/6",
+              "score": 1.0
+            },
+            {
+              "label": "b) x - 1 = 3 ⇒ x = 4",
+              "score": 0.5
+            },
+            {
+              "label": "b) x - 1 = -3 ⇒ x = -2",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "max_score": 2.0,
+          "content": "Cho tam giác ABC có AB = AC, M là trung điểm của BC. a) Chứng minh ΔABM = ΔACM. b) Chứng minh AM ⊥ BC.",
+          "rubric": [
+            {
+              "label": "Vẽ hình, ghi giả thiết – kết luận",
+              "score": 0.25
+            },
+            {
+              "label": "a) Chỉ ra AB = AC, MB = MC, AM chung ⇒ ΔABM = ΔACM (c.c.c)",
+              "score": 0.75
+            },
+            {
+              "label": "b) ∠AMB = ∠AMC và ∠AMB + ∠AMC = 180°",
+              "score": 0.5
+            },
+            {
+              "label": "b) ⇒ ∠AMB = 90° ⇒ AM ⊥ BC",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "max_score": 1.0,
+          "content": "Ba tổ của lớp 7A trồng được tất cả 48 cây. Số cây của ba tổ tỉ lệ với 3; 4; 5. Tính số cây mỗi tổ trồng được.",
+          "rubric": [
+            {
+              "label": "Gọi ẩn, lập dãy tỉ số bằng nhau x/3 = y/4 = z/5 = 48/12 = 4",
+              "score": 0.5
+            },
+            {
+              "label": "Kết luận: 12; 16; 20 cây",
+              "score": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

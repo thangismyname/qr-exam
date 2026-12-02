@@ -1,0 +1,22 @@
+{
+  "app": { "title": "QR Exam", "tagline": "Tổ chức thi và chấm thi giấu tên bằng mã QR" },
+  "roles": {
+    "ADMIN": "Quản trị", "AUTHOR": "Ban ra đề", "PROCTOR": "Giám thị",
+    "SCANNER": "Cán bộ scan", "GRADER": "Giáo viên chấm", "STUDENT": "Thí sinh"
+  },
+  "nav": { "logout": "Đăng xuất", "language": "English", "home": "Trang chủ" },
+  "login": {
+    "title": "Đăng nhập", "email": "Email", "password": "Mật khẩu", "submit": "Đăng nhập",
+    "error": "Sai email hoặc mật khẩu."
+  },
+  "forbidden": { "title": "Không có quyền", "body": "Tài khoản của bạn không được vào trang này.", "back": "Về trang của tôi" },
+  "sections": {
+    "admin": { "title": "Quản trị", "body": "Kỳ thi, ca, phòng, nhập thí sinh, công bố kết quả." },
+    "author": { "title": "Ban ra đề", "body": "Mã đề, câu hỏi, rubric, in và kích hoạt giấy thi." },
+    "proctor": { "title": "Giám thị", "body": "Quét QR điểm danh, ghi sự cố, thu bài." },
+    "scan": { "title": "Cán bộ scan", "body": "Tải PDF túi bài, xử lý ngoại lệ." },
+    "grading": { "title": "Chấm bài", "body": "Chấm bài theo mã phách, không biết bài của ai." },
+    "me": { "title": "Bài thi của tôi", "body": "Xem bài và điểm sau khi công bố, gửi phúc khảo." }
+  },
+  "common": { "hello": "Xin chào, {name}", "comingSoon": "Chức năng đang được xây dựng ({sprint})." }
+}

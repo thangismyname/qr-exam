@@ -1,0 +1,5 @@
+﻿teacher_id,name,subject,email,room,role
+GVT01,Phan Gia Long,Ngữ văn,gvcoithi01@example.com,P01,Giám thị 1
+GVT02,Trần Khánh Trang,Tiếng Anh,gvcoithi02@example.com,P01,Giám thị 2
+GVT03,Phan Văn Dũng,Khoa học tự nhiên,gvcoithi03@example.com,P02,Giám thị 1
+GVT04,Trần Ngọc Ngân,Lịch sử và Địa lí,gvcoithi04@example.com,P02,Giám thị 2

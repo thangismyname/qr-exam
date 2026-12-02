@@ -1,0 +1,16 @@
+{
+  "name": "qr-exam",
+  "private": true,
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "dev:web": "pnpm --filter web dev",
+    "dev:worker": "cd apps/worker && .venv/bin/python main.py",
+    "db:migrate": "pnpm --filter web exec prisma migrate dev && pnpm --filter web exec prisma generate",
+    "db:seed": "pnpm --filter web exec prisma db seed",
+    "db:studio": "pnpm --filter web exec prisma studio",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

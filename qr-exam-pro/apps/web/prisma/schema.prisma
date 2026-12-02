@@ -1,0 +1,252 @@
+// Schema QR Exam Pro. Xem docs/QR_EXAM_ADVANCED.md mục 3.2.
+// Khác tài liệu gốc: KHÔNG đọc ô tô (OMR). Học sinh viết mã đề, giáo viên nhập điểm trắc nghiệm.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN     // quản trị
+  AUTHOR    // ban ra đề
+  PROCTOR   // giám thị
+  SCANNER   // cán bộ scan
+  GRADER    // giáo viên chấm
+  STUDENT   // thí sinh
+}
+
+enum SheetStatus {
+  INACTIVE  // in xong, chưa kích hoạt
+  ACTIVATED // đã gán kỳ thi/ca/phòng
+  COLLECTED // đã quét thu tại phòng
+  SCANNED
+  EXCEPTION
+  VOID      // hỏng / in lỗi / bị thay
+}
+
+enum SubmissionStatus {
+  INCOMPLETE
+  READY_TO_GRADE
+  GRADING
+  REVIEW
+  LOCKED
+  MATCHED
+  PUBLISHED
+  APPEAL
+  ARCHIVED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  role         Role
+  active       Boolean    @default(true)
+  candidate    Candidate?
+  createdAt    DateTime   @default(now())
+}
+
+model Candidate {
+  id          String       @id @default(cuid())
+  userId      String       @unique
+  user        User         @relation(fields: [userId], references: [id])
+  studentNo   String       @unique // số báo danh
+  className   String?
+  photoKey    String?      // ảnh chân dung (đối chiếu khi điểm danh)
+  qrToken     String       @unique // QR TĨNH, nội dung QR = APP_URL/s/<qrToken>
+  qrRevoked   Boolean      @default(false)
+  enrollments Enrollment[]
+  submissions Submission[]
+}
+
+model Exam {
+  id       String        @id @default(cuid())
+  name     String
+  subject  String
+  sessions ExamSession[]
+  versions ExamVersion[]
+}
+
+model ExamSession { // ca thi
+  id       String   @id @default(cuid())
+  examId   String
+  exam     Exam     @relation(fields: [examId], references: [id])
+  startsAt DateTime
+  rooms    Room[]
+}
+
+model Room {
+  id          String        @id @default(cuid())
+  sessionId   String
+  session     ExamSession   @relation(fields: [sessionId], references: [id])
+  name        String
+  proctorIds  String[]
+  enrollments Enrollment[]
+  sheets      AnswerSheet[]
+}
+
+model Enrollment {
+  id          String    @id @default(cuid())
+  roomId      String
+  room        Room      @relation(fields: [roomId], references: [id])
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  checkedInAt DateTime?
+  absent      Boolean   @default(false)
+
+  @@unique([roomId, candidateId])
+}
+
+model ExamVersion { // mã đề (đề in riêng, không QR)
+  id        String     @id @default(cuid())
+  examId    String
+  exam      Exam       @relation(fields: [examId], references: [id])
+  code      String     // "101", "102" — học sinh viết tay trên giấy thi
+  fileKey   String?    // PDF đề trong MinIO
+  pageCount Int        @default(4) // số trang giấy thi của mã đề
+  questions Question[]
+  graderIds String[]
+
+  @@unique([examId, code])
+}
+
+model Question {
+  id        String      @id @default(cuid())
+  versionId String
+  version   ExamVersion @relation(fields: [versionId], references: [id])
+  order     Int
+  maxScore  Float
+  rubric    Json        // [{label, score}]
+  page      Int         // trang giấy thi
+  region    Json?       // {x,y,w,h} tỉ lệ 0..1 — để cắt ảnh câu (Sprint 4)
+}
+
+model PrintBatch { // 1 lô in giấy thi
+  id         String        @id @default(cuid())
+  fromSerial Int
+  toSerial   Int
+  createdBy  String
+  createdAt  DateTime      @default(now())
+  sheets     AnswerSheet[]
+}
+
+model AnswerSheet { // 1 bộ giấy thi (4 trang) = 1 token
+  id           String      @id @default(cuid())
+  token        String      @unique
+  serial       Int         @unique // số thứ tự in, vd #000123
+  printBatchId String
+  printBatch   PrintBatch  @relation(fields: [printBatchId], references: [id])
+  status       SheetStatus @default(INACTIVE)
+  roomId       String?     // null khi chưa kích hoạt
+  room         Room?       @relation(fields: [roomId], references: [id])
+  activatedBy  String?
+  activatedAt  DateTime?
+  candidateId  String?     // ghép cặp sớm tại phòng (tuỳ chọn)
+  collectedAt  DateTime?
+
+  @@index([status, roomId])
+}
+
+model Submission { // bài thi = (thí sinh, kỳ thi)
+  id          String           @id @default(cuid())
+  candidateId String
+  candidate   Candidate        @relation(fields: [candidateId], references: [id])
+  examId      String
+  versionId   String?          // mã đề: giáo viên/cán bộ scan chọn theo chữ viết trên giấy
+  status      SubmissionStatus @default(INCOMPLETE)
+  pages       Page[]
+  scores      Score[]
+  anon        AnonCode?
+
+  @@unique([candidateId, examId])
+}
+
+model AnonCode { // BẢNG PHÁCH — chỉ server/ADMIN đọc, mọi truy cập ghi log
+  id           String     @id @default(cuid())
+  code         String     @unique // ngẫu nhiên, KHÔNG suy ra từ token
+  submissionId String     @unique
+  submission   Submission @relation(fields: [submissionId], references: [id])
+  createdAt    DateTime   @default(now())
+}
+
+model Page {
+  id           String     @id @default(cuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id])
+  sheetId      String
+  pageNo       Int
+  rawKey       String     // ảnh gốc (chỉ ADMIN/SCANNER)
+  maskedKey    String     // ảnh đã che QR (cho GRADER)
+
+  @@unique([sheetId, pageNo])
+}
+
+model Score { // lưu theo phiên bản, không ghi đè
+  id           String     @id @default(cuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id])
+  questionId   String?    // null = điểm cả phần (vd trắc nghiệm nhập tổng)
+  part         String     @default("ESSAY") // "MCQ" | "ESSAY"
+  graderId     String
+  round        Int        @default(1) // 1, 2, thẩm định (3), phúc khảo (4)
+  value        Float
+  annotation   Json?
+  createdAt    DateTime   @default(now())
+}
+
+model ScanBatch {
+  id        String   @id @default(cuid())
+  roomId    String
+  fileKey   String
+  sha256    String
+  createdAt DateTime @default(now())
+}
+
+model Job { // hàng đợi cho worker Python
+  id        String   @id @default(cuid())
+  type      String   // "split_pdf" | "process_page"
+  payload   Json
+  status    String   @default("queued") // queued|running|done|failed
+  attempts  Int      @default(0)
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model ScanException {
+  id        String  @id @default(cuid())
+  batchId   String
+  pageIndex Int
+  imageKey  String
+  reason    String  // NO_CANDIDATE_QR | NO_SHEET_QR | DUPLICATE | SHEET_NOT_COLLECTED | SHEET_VOID | WRONG_ROOM | MISSING_PAGE
+  resolved  Boolean @default(false)
+}
+
+model Incident {
+  id          String   @id @default(cuid())
+  roomId      String
+  candidateId String?
+  type        String
+  note        String?
+  photoKey    String?
+  createdBy   String
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog { // chỉ thêm, không sửa/xoá
+  id        BigInt   @id @default(autoincrement())
+  actorId   String?
+  action    String
+  target    String
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([action, createdAt])
+}

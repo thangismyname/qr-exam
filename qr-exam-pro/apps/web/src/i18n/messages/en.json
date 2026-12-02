@@ -1,0 +1,22 @@
+{
+  "app": { "title": "QR Exam", "tagline": "Exam administration and blind grading with QR codes" },
+  "roles": {
+    "ADMIN": "Administrator", "AUTHOR": "Exam author", "PROCTOR": "Proctor",
+    "SCANNER": "Scan officer", "GRADER": "Grader", "STUDENT": "Candidate"
+  },
+  "nav": { "logout": "Sign out", "language": "Tiếng Việt", "home": "Home" },
+  "login": {
+    "title": "Sign in", "email": "Email", "password": "Password", "submit": "Sign in",
+    "error": "Wrong email or password."
+  },
+  "forbidden": { "title": "Access denied", "body": "Your account cannot open this page.", "back": "Go to my page" },
+  "sections": {
+    "admin": { "title": "Administration", "body": "Exams, sessions, rooms, candidate import, publishing results." },
+    "author": { "title": "Exam authoring", "body": "Versions, questions, rubrics, printing and activating answer sheets." },
+    "proctor": { "title": "Proctoring", "body": "Scan QR to check in, record incidents, collect papers." },
+    "scan": { "title": "Scanning", "body": "Upload scanned PDFs, resolve exceptions." },
+    "grading": { "title": "Grading", "body": "Grade by anonymous code without knowing whose paper it is." },
+    "me": { "title": "My exams", "body": "See your paper and score after publishing, request a review." }
+  },
+  "common": { "hello": "Hello, {name}", "comingSoon": "This feature is under construction ({sprint})." }
+}

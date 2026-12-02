@@ -1,0 +1,8 @@
+# Worker xử lý scan (Sprint 4). Không có OpenCV đọc ô tô: giáo viên nhập điểm trắc nghiệm.
+pymupdf
+opencv-python-headless
+zxing-cpp
+numpy
+psycopg[binary]
+boto3
+python-dotenv
